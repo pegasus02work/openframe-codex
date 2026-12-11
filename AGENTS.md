@@ -172,6 +172,10 @@ ofconfig list -n "$OPENFRAME_NODENAME" -s ofsys -sec COMPILER -k COBOL_COMPILER 
 - 기존 공용 mock의 호출 계약과 기본 동작이 맞으면 재사용한다. 여러 소비 아티팩트에서 같은 제공자 경계를 대체할 때 공용화를 검토하고, 소비자별 설정과 호출 기대값은 각 fixture에서 관리한다.
 - 가짜 동적 라이브러리나 자식 프로세스처럼 특정 테스트 바이너리의 실행 환경에 종속된 대역은 해당 바이너리에서 관리한다. 공용 mock과 겹치는 심볼이 있으면 해당 바이너리에서 사용할 정의와 이유를 명시한다. 공용화 판단과 심볼 검증 절차는 [common-unit-test-write](.agents/skills/common-unit-test-write/SKILL.md)를 따른다.
 
+### 단위 테스트 빌드 최적화
+
+- 단위 테스트 빌드 최적화는 작업 범위에 포함된 모듈에 적용하고 기존 테스트의 검증 동작을 보존한다. 공통 빌드 규칙 변경은 「빌드 및 테스트 환경의 기본 사항」을 따르고, 적용 조건과 검증 절차는 [common-unit-test-write](.agents/skills/common-unit-test-write/SKILL.md#단위-테스트-빌드-최적화)를 따른다.
+
 ### Jira 이슈 수정에서 테스트까지
 
 - Jira 이슈에서 보고된 사항을 수정하면서 해당 변경에 대한 코드 주석을 남기는 경우, 주석에 해당 Jira 이슈 키를 명시한다. 한 파일에서 여러 이슈를 수정하면 각 주석에 그 설명과 관련된 키를 적는다.
