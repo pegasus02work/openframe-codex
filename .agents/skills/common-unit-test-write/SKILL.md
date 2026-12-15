@@ -69,7 +69,7 @@ TEST(BufferTest, AcceptsInputAtCapacity) {
 
 ## 단위 테스트 빌드 최적화
 
-빌드 최적화가 작업 범위에 포함되면 [단위 테스트 빌드 최적화](references/build-optimization.md)를 읽고, 대상 모듈의 구조 선택과 전후 검증에 적용한다.
+빌드 최적화가 작업 범위에 포함되면 대상 모듈의 mock 헤더와 링크 입력을 확인한다. 디버그 옵션 전환, 헤더 의존성 추적, 링크 범위 및 전후 비교는 [단위 테스트 빌드 최적화](references/build-optimization.md)를 따른다.
 
 ## 추가 지침이 필요한 경우
 
