@@ -24,7 +24,7 @@ description: TmaxSoft Jira Cloud 이슈를 읽기 전용으로 열어 접근 상
 
 ## 후속 코드 작업
 
-이슈 내용 확인을 넘어 분석·수정 제안 또는 구현으로 이어지면 [common-issue-artifacts](../common-issue-artifacts/SKILL.md)를 함께 적용하여 이슈별 산출물을 기록한다. 접근·필드 확인만 하는 요청에서는 별도 조사 디렉터리를 만들지 않는다.
+이슈 내용 확인을 넘어 분석·수정 제안 또는 구현으로 이어지면 [common-issue-artifacts](../common-issue-artifacts/SKILL.md)를 함께 적용하여 이슈별 산출물을 기록하고 제품 원인 조사는 루트에서 선택한 조사 스킬([common-issue-investigate](../common-issue-investigate/SKILL.md) 우선)에 확보한 정보를 인계한다. 접근·필드 확인만 하는 요청에서는 별도 조사 디렉터리를 만들지 않는다.
 
 이슈 분석·처리·피드백과 재사용 지침 반영은 루트 `AGENTS.md`의 「공개 정보와 내부 구현의 기록 범위」를 참조한다. 공개된 환경변수·모듈·아티팩트 이름과 허용된 API 사용 정보는 그대로 활용하되 비공개 구현 내용과 구분한다.
 

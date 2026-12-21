@@ -46,12 +46,20 @@ openframe-codex/
 
 | 작업 | 스킬 |
 | --- | --- |
+| 하네스 결함 보고·스킬 개선 및 검증 | [common-skill-management](.agents/skills/common-skill-management/SKILL.md) |
+| 다단계 제품 개발·이슈 대응 및 작업 인계 | [common-development-workflow](.agents/skills/common-development-workflow/SKILL.md) |
+| 제품 코드·테스트 리뷰 및 피드백 검증 | [common-code-review](.agents/skills/common-code-review/SKILL.md) |
+| 제품 개발 완료 및 검증 증거 확인 | [common-verification](.agents/skills/common-verification/SKILL.md) |
+| 빌드·테스트·실행 실패 원인 조사 | [common-systematic-debugging](.agents/skills/common-systematic-debugging/SKILL.md) |
+| Jira 이슈의 제품 분류 및 원인 조사 | [common-issue-investigate](.agents/skills/common-issue-investigate/SKILL.md) |
 | 위키 매뉴얼 접속·조회·편집·저장 검증 | [common-manual-wiki](.agents/skills/common-manual-wiki/SKILL.md) |
 | 매뉴얼 본문 작성·수정 기준·기능 노트·반영 경로 판단 | [common-manual-authoring](.agents/skills/common-manual-authoring/SKILL.md) |
 | OpenFrame 7 소스 빌드·바이너리 설치 | [openframe7-build](.agents/skills/openframe7-build/SKILL.md) |
 | 신규 환경 준비·DB 초기화·서비스 검증 | [openframe7-setup](.agents/skills/openframe7-setup/SKILL.md) |
 | TmaxSoft Jira 이슈 읽기 | [common-tmaxsoft-jira-read](.agents/skills/common-tmaxsoft-jira-read/SKILL.md) |
 | Jira 분석·제안·구현 계획·결과 산출물 관리 | [common-issue-artifacts](.agents/skills/common-issue-artifacts/SKILL.md) |
+| 완료 이슈의 산출물·브랜치 정리 | [common-issue-cleanup](.agents/skills/common-issue-cleanup/SKILL.md) |
+| OpenFrame 제품 커밋 메시지 작성·검토 | [openframe-commit-message-write](.agents/skills/openframe-commit-message-write/SKILL.md) |
 | OpenFrame 설정 조회·임시 변경·복원 | [common-ofconfig-manage](.agents/skills/common-ofconfig-manage/SKILL.md) |
 | NetCOBOL 테스트 모듈 전처리·컴파일·배치 | [common-netcobol-compile](.agents/skills/common-netcobol-compile/SKILL.md) |
 | OpenFrame COBOL 테스트 모듈 컴파일·배치 | [common-ofcobol-compile](.agents/skills/common-ofcobol-compile/SKILL.md) |
@@ -108,6 +116,10 @@ of74mvs_ora_container 환경에서 OpenFrame 7.4 빌드와 설치 검증을 수�
 ```
 
 ## 기본 작업 흐름
+
+다단계 제품 개발과 이슈 처리는 `common-development-workflow`를 사용합니다. 기존 이슈의 진행 상태 및 재개 지점은 `common-issue-artifacts`의 이슈별 README에 기록합니다. 전용 조회·매뉴얼·정리 요청은 각 담당 스킬을 적용합니다.
+
+복잡한 개발과 독립적인 검토에 위임이 허용되는 경우 [서브에이전트 실행 방식](.agents/skills/common-development-workflow/references/subagent-development.md)을 사용합니다. 제품 변경의 승인과 검증 기준은 순차 수행과 동일합니다. 하네스의 자체 검증 방법은 [하네스 검증](tests/harness/README.md)을 참고합니다.
 
 1. **대상 확인**: 현재 브랜치와 작업 트리를 확인하고, 기존 변경을 보존한 채 `git pull --ff-only`를 시도합니다. 실패하면 원인과 원격 변경 반영 여부를 보고합니다.
 2. **환경 확인**: 요청에 맞는 프로필을 선택하고 실제 실행 위치에서 `env_path`와 소스·설치 루트를 검증합니다. 지침·스킬·샘플·템플릿 관리 작업은 지정된 체크아웃에서 정적으로 검증합니다.
