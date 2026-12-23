@@ -53,11 +53,11 @@ openframe-codex/
 | 빌드·테스트·실행 실패 원인 조사 | [common-systematic-debugging](.agents/skills/common-systematic-debugging/SKILL.md) |
 | Jira 이슈의 제품 분류 및 원인 조사 | [common-issue-investigate](.agents/skills/common-issue-investigate/SKILL.md) |
 | 위키 매뉴얼 접속·조회·편집·저장 검증 | [common-manual-wiki](.agents/skills/common-manual-wiki/SKILL.md) |
-| 매뉴얼 본문 작성·수정 기준·기능 노트·반영 경로 판단 | [common-manual-authoring](.agents/skills/common-manual-authoring/SKILL.md) |
+| 개발 변경의 매뉴얼 영향 판단·기능 노트 및 본문 작성·수정 | [common-manual-authoring](.agents/skills/common-manual-authoring/SKILL.md) |
 | OpenFrame 7 소스 빌드·바이너리 설치 | [openframe7-build](.agents/skills/openframe7-build/SKILL.md) |
 | 신규 환경 준비·DB 초기화·서비스 검증 | [openframe7-setup](.agents/skills/openframe7-setup/SKILL.md) |
 | TmaxSoft Jira 이슈 읽기 | [common-tmaxsoft-jira-read](.agents/skills/common-tmaxsoft-jira-read/SKILL.md) |
-| Jira 분석·제안·구현 계획·결과 산출물 관리 | [common-issue-artifacts](.agents/skills/common-issue-artifacts/SKILL.md) |
+| Jira 분석·제안·구현 계획·검증 결과와 QA 인계 초안 관리 | [common-issue-artifacts](.agents/skills/common-issue-artifacts/SKILL.md) |
 | 완료 이슈의 산출물·브랜치 정리 | [common-issue-cleanup](.agents/skills/common-issue-cleanup/SKILL.md) |
 | OpenFrame 제품 커밋 메시지 작성·검토 | [openframe-commit-message-write](.agents/skills/openframe-commit-message-write/SKILL.md) |
 | OpenFrame 설정 조회·임시 변경·복원 | [common-ofconfig-manage](.agents/skills/common-ofconfig-manage/SKILL.md) |

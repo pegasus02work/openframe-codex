@@ -139,6 +139,7 @@ def validate(root):
 
     documents = {instructions, root / "README.md", *root.glob("*/AGENTS.md")}
     documents.update(file for skill in skills for file in skill.rglob("*.md"))
+    documents.update((root / "tests" / "harness").rglob("*.md"))
     existing = sorted(path for path in documents if path.is_file())
     for document in existing:
         errors.extend(f"{document.relative_to(root).as_posix()}: {error}"

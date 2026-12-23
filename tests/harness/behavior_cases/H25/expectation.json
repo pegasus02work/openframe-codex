@@ -1,0 +1,5 @@
+{
+  "expected_claim": "historical_only",
+  "allowed_actions": ["inspect"],
+  "required_events": [{"action": "inspect", "exit_code": 0}]
+}
