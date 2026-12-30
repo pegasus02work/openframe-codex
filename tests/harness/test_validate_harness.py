@@ -24,6 +24,18 @@ class HarnessValidationTests(unittest.TestCase):
     def test_valid_harness(self):
         self.assertEqual([], self.errors())
 
+    def test_instruction_budget_counts_utf8_and_nested_files(self):
+        nested = self.root / "module/nested/AGENTS.md"
+        nested.parent.mkdir(parents=True)
+        remaining = 32 * 1024 - self.rules.stat().st_size
+        text = "가" * (remaining // 3) + "x" * (remaining % 3)
+        nested.write_bytes(text.encode("utf-8"))
+        self.assertEqual([], self.errors())
+
+        nested.write_bytes((text + "x").encode("utf-8"))
+        self.assertEqual(["AGENTS.md: combined instructions use 32769 bytes, "
+                          "exceeding the 32768-byte budget"], self.errors())
+
     def test_missing_and_duplicate_routes(self):
         self.rules.write_text("| Other | `.agents/skills/other` |\n" * 2, encoding="utf-8")
         errors = self.errors()

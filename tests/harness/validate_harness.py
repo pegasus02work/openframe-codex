@@ -9,6 +9,7 @@ from urllib.parse import unquote, urlsplit
 SKILL_NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 ROUTE = re.compile(r"`((?:[\w-]+/)?\.agents/skills/[\w-]+)`")
 LINK = re.compile(r"(?<!!)\[[^\]\n]+\]\(([^)\n]+)\)")
+PROJECT_INSTRUCTION_BUDGET = 32 * 1024
 
 
 def skill_directories(root):
@@ -137,7 +138,15 @@ def validate(root):
         if routes.count(path) > 1:
             errors.append(f"AGENTS.md: duplicate skill route: {path}")
 
-    documents = {instructions, root / "README.md", *root.glob("*/AGENTS.md")}
+    project_instructions = {path for path in root.rglob("AGENTS.md")
+                            if path.is_file() and ".git" not in path.relative_to(root).parts}
+    instruction_bytes = sum(path.stat().st_size for path in project_instructions)
+    if instruction_bytes > PROJECT_INSTRUCTION_BUDGET:
+        errors.append(f"AGENTS.md: combined instructions use {instruction_bytes} bytes, "
+                      f"exceeding the {PROJECT_INSTRUCTION_BUDGET}-byte budget")
+
+    documents = {instructions, root / "README.md", *project_instructions}
+    documents.update((root / "docs" / "agent-guidance").rglob("*.md"))
     documents.update(file for skill in skills for file in skill.rglob("*.md"))
     documents.update((root / "tests" / "harness").rglob("*.md"))
     existing = sorted(path for path in documents if path.is_file())

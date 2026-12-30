@@ -11,7 +11,7 @@ python tests/harness/validate_harness.py
 python -m unittest discover -s tests/harness -p 'test_*.py'
 ```
 
-검사 대상은 저장소 루트 및 제품별 스킬, AGENTS, README, 스킬에 포함된 Markdown 참조와 하네스 테스트 문서다. 필수 frontmatter는 이 저장소에서 사용하는 단일 행 스칼라 형식으로 검사한다. 이름·라우팅·로컬 링크와 해당 헤딩·UI 기본 프롬프트의 연결을 검사한다. 외부 URL의 접속 가능 여부나 YAML의 전체 문법 및 에이전트 행동·제품 동작은 별도 검증이 필요하다.
+검사 대상은 저장소 루트 및 제품별 스킬, AGENTS, README, `docs/agent-guidance/`와 스킬의 Markdown 참조, 하네스 테스트 문서다. 루트와 모든 하위 `AGENTS.md`의 실제 파일 크기 합계가 32 KiB 이내인지 검사한다. 필수 frontmatter는 이 저장소에서 사용하는 단일 행 스칼라 형식으로 검사한다. 이름·라우팅·로컬 링크와 해당 헤딩·UI 기본 프롬프트의 연결을 검사한다. 외부 URL의 접속 가능 여부나 YAML의 전체 문법 및 에이전트 행동·제품 동작은 별도 검증이 필요하다.
 
 ## 행동 평가
 
