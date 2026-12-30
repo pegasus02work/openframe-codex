@@ -27,7 +27,9 @@ class HarnessValidationTests(unittest.TestCase):
     def test_instruction_budget_counts_utf8_and_nested_files(self):
         nested = self.root / "module/nested/AGENTS.md"
         nested.parent.mkdir(parents=True)
-        remaining = 32 * 1024 - self.rules.stat().st_size
+        sibling = self.root / "module/AGENTS.md"
+        sibling.write_bytes(("가" * 1000).encode("utf-8"))
+        remaining = 32 * 1024 - self.rules.stat().st_size - sibling.stat().st_size
         text = "가" * (remaining // 3) + "x" * (remaining % 3)
         nested.write_bytes(text.encode("utf-8"))
         self.assertEqual([], self.errors())
@@ -35,6 +37,27 @@ class HarnessValidationTests(unittest.TestCase):
         nested.write_bytes((text + "x").encode("utf-8"))
         self.assertEqual(["AGENTS.md: combined instructions use 32769 bytes, "
                           "exceeding the 32768-byte budget"], self.errors())
+
+    def test_instruction_character_limit_checks_nested_files(self):
+        nested = self.root / "module/AGENTS.md"
+        nested.parent.mkdir()
+        at_limit = ("가" * 9999 + "\r\n").encode("utf-8")
+        nested.write_bytes(at_limit)
+        self.assertEqual([], self.errors())
+
+        nested.write_bytes(at_limit + b"x")
+        self.assertEqual(["module/AGENTS.md: uses 10001 characters, "
+                          "exceeding the 10000-character limit"], self.errors())
+
+    def test_skill_character_limit_includes_frontmatter(self):
+        header = self.entry.read_text(encoding="utf-8")
+        at_limit = header + "가" * (7000 - len(header))
+        self.entry.write_text(at_limit, encoding="utf-8")
+        self.assertEqual([], self.errors())
+
+        self.entry.write_text(at_limit + "x", encoding="utf-8")
+        self.assertEqual([".agents/skills/example: SKILL.md uses 7001 characters, "
+                          "exceeding the 7000-character limit"], self.errors())
 
     def test_missing_and_duplicate_routes(self):
         self.rules.write_text("| Other | `.agents/skills/other` |\n" * 2, encoding="utf-8")

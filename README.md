@@ -38,11 +38,11 @@ openframe-codex/
 | 제품 | 제품 소스에서의 적용 범위 | 주요 내용 |
 | --- | --- | --- |
 | [Base](base/AGENTS.md) | `$SOURCE_BASE/base/**` | 데이터셋·I/O·할당·공용 API·도구의 변경과 검증 |
-| [Batch 유틸리티](batch/AGENTS.md) | `$SOURCE_BASE/batch/util/**` | JCL·종료 코드·SPOOL·데이터 부작용 검증 |
+| [Batch 유틸리티](batch/AGENTS.md#적용-범위) | `$SOURCE_BASE/batch/util/**`, `$SOURCE_BASE/batch/src/util/**` | JCL·종료 코드·SPOOL·데이터 부작용 검증 |
 | [HiDB](ims/AGENTS.md) | `$SOURCE_BASE/ims/**` | IMS DB 대응 기능과 인터페이스·연동 검증 |
 | [NDB](ndb/AGENTS.md) | `$SOURCE_BASE/ndb/**` | AIM DB·XDM/SD DB 대응 기능, SQL·정합성·성능 검증 |
 
-작업할 때는 실제 소스 경로에 더 가까운 `AGENTS.md`도 확인합니다. `batch/AGENTS.md`의 제품별 추가 규칙은 `batch/util/**`에 한정됩니다.
+작업할 때는 [제품 경로별 지침 라우팅](AGENTS.md#지침-라우팅)에 따라 실제 소스의 더 가까운 `AGENTS.md`도 확인합니다.
 
 | 작업 | 스킬 |
 | --- | --- |
@@ -69,7 +69,7 @@ openframe-codex/
 | XSP JCL 작성·변환·수정 | [jcl-write-run-xsp](batch/.agents/skills/jcl-write-run-xsp/SKILL.md) |
 | JOB 제출·상태·STEP RC·SPOOL 검증 | [batch-job-run](batch/.agents/skills/batch-job-run/SKILL.md) |
 
-관련 작업을 시작하기 전에 해당 `SKILL.md` 전체와 필요한 참조 문서를 읽습니다. JCL을 실제 제출하면 OS별 작성 스킬과 `batch-job-run`을 함께 적용합니다. COBOL 컴파일러는 현재 노드의 `ofsys.COMPILER.COBOL_COMPILER` 설정에서 `VALUE`를 확인한 뒤 선택합니다.
+[스킬 연동 기준](AGENTS.md#스킬-연동)에 따라 현재 단계의 `SKILL.md`와 필요한 참조를 읽습니다. JCL을 실제 제출하면 OS별 작성 스킬과 `batch-job-run`을 함께 적용합니다. COBOL 컴파일러는 현재 노드의 `ofsys.COMPILER.COBOL_COMPILER` 설정에서 `VALUE`를 확인한 뒤 선택합니다.
 
 ## 시작하기
 
@@ -121,7 +121,7 @@ of74mvs_ora_container 환경에서 OpenFrame 7.4 빌드와 설치 검증을 수�
 
 복잡한 개발과 독립적인 검토에 위임이 허용되는 경우 [서브에이전트 실행 방식](.agents/skills/common-development-workflow/references/subagent-development.md)을 사용합니다. 제품 변경의 승인과 검증 기준은 순차 수행과 동일합니다. 하네스의 자체 검증 방법은 [하네스 검증](tests/harness/README.md)을 참고합니다.
 
-1. **대상 확인**: 현재 브랜치와 작업 트리를 확인하고, 기존 변경을 보존한 채 `git pull --ff-only`를 시도합니다. 실패하면 원인과 원격 변경 반영 여부를 보고합니다.
+1. **대상 확인**. 현재 브랜치와 작업 트리를 확인합니다. 읽기 전용 작업은 필요한 원격 기준을 확인하고 최신화 미실행을 보고합니다. 최신화가 허용된 작업은 기존 변경을 보존하며 `git pull --ff-only`를 시도합니다. 실패하면 원인과 원격 변경 반영 여부를 보고합니다. [Git 작업 기준](docs/agent-guidance/git-workflow.md)
 2. **환경 확인**: 요청에 맞는 프로필을 선택하고 실제 실행 위치에서 `env_path`와 소스·설치 루트를 검증합니다. 지침·스킬·샘플·템플릿 관리 작업은 지정된 체크아웃에서 정적으로 검증합니다.
 3. **근거 조사**: 관련 제품 지침과 스킬을 적용하고 이슈 내용, 현재 코드, 설정, 메타데이터와 로그를 대조합니다.
 4. **변경과 검증**: 요청 범위의 파일만 수정하고 관련 빌드·테스트를 수행합니다. Jira C/C++ 수정에는 단위 테스트와 gcov 검증을 이어가며, JOB 실행은 상태·각 STEP RC·SPOOL·업무 결과를 함께 확인합니다.

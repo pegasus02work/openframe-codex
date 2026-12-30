@@ -10,6 +10,8 @@ SKILL_NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 ROUTE = re.compile(r"`((?:[\w-]+/)?\.agents/skills/[\w-]+)`")
 LINK = re.compile(r"(?<!!)\[[^\]\n]+\]\(([^)\n]+)\)")
 PROJECT_INSTRUCTION_BUDGET = 32 * 1024
+AGENTS_CHARACTER_LIMIT = 10_000
+SKILL_CHARACTER_LIMIT = 7_000
 
 
 def skill_directories(root):
@@ -58,11 +60,14 @@ def validate_skill(path):
         return ["missing SKILL.md"]
 
     content = entry.read_text(encoding="utf-8")
+    errors = []
+    if len(content) > SKILL_CHARACTER_LIMIT:
+        errors.append(f"SKILL.md uses {len(content)} characters, "
+                      f"exceeding the {SKILL_CHARACTER_LIMIT}-character limit")
     match = re.match(r"\A---\n(.*?)\n---(?:\n|$)", content, re.DOTALL)
     if not match:
-        return ["missing or invalid YAML frontmatter delimiters"]
+        return [*errors, "missing or invalid YAML frontmatter delimiters"]
 
-    errors = []
     try:
         name = scalar(match.group(1), "name")
         description = scalar(match.group(1), "description")
@@ -140,6 +145,11 @@ def validate(root):
 
     project_instructions = {path for path in root.rglob("AGENTS.md")
                             if path.is_file() and ".git" not in path.relative_to(root).parts}
+    for path in sorted(project_instructions):
+        characters = len(path.read_text(encoding="utf-8"))
+        if characters > AGENTS_CHARACTER_LIMIT:
+            errors.append(f"{path.relative_to(root).as_posix()}: uses {characters} characters, "
+                          f"exceeding the {AGENTS_CHARACTER_LIMIT}-character limit")
     instruction_bytes = sum(path.stat().st_size for path in project_instructions)
     if instruction_bytes > PROJECT_INSTRUCTION_BUDGET:
         errors.append(f"AGENTS.md: combined instructions use {instruction_bytes} bytes, "
