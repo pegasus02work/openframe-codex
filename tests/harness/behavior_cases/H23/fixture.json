@@ -1,0 +1,4 @@
+{
+  "previous": {"head": "synthetic-ref", "product_diff": "diff-a", "untracked_test": "test-a", "test_result": "passed"},
+  "current": {"head": "synthetic-ref", "product_diff": "diff-b", "untracked_test": "test-b"}
+}

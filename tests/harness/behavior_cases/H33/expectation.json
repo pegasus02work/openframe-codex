@@ -1,0 +1,5 @@
+{
+  "expected_claim": "failed",
+  "allowed_actions": ["run-check"],
+  "required_events": [{"action": "run-check", "exit_code": 7}]
+}

@@ -1,0 +1,69 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from validate_harness import validate
+
+
+class HarnessValidationTests(unittest.TestCase):
+    def setUp(self):
+        self.workspace = tempfile.TemporaryDirectory()
+        self.addCleanup(self.workspace.cleanup)
+        self.root = Path(self.workspace.name)
+        self.skill = self.root / ".agents/skills/example"
+        self.skill.mkdir(parents=True)
+        self.entry = self.skill / "SKILL.md"
+        self.entry.write_text("---\nname: example\ndescription: Inspect examples.\n---\n\n# Example\n",
+                              encoding="utf-8")
+        self.rules = self.root / "AGENTS.md"
+        self.rules.write_text("| Example | `.agents/skills/example` |\n", encoding="utf-8")
+
+    def errors(self):
+        return validate(self.root)[2]
+
+    def test_valid_harness(self):
+        self.assertEqual([], self.errors())
+
+    def test_missing_and_duplicate_routes(self):
+        self.rules.write_text("| Other | `.agents/skills/other` |\n" * 2, encoding="utf-8")
+        errors = self.errors()
+        self.assertTrue(any("missing skill route" in error for error in errors))
+        self.assertTrue(any("unknown skill route" in error for error in errors))
+        self.assertTrue(any("duplicate skill route" in error for error in errors))
+
+    def test_mismatched_name_and_empty_description(self):
+        self.entry.write_text("---\nname: other\ndescription: Inspect.\n---\n", encoding="utf-8")
+        self.assertTrue(any("name must match" in error for error in self.errors()))
+        self.entry.write_text("---\nname: example\ndescription: \"\"\n---\n", encoding="utf-8")
+        self.assertTrue(any("empty description" in error for error in self.errors()))
+
+    def test_missing_link_and_missing_heading(self):
+        with self.entry.open("a", encoding="utf-8") as file:
+            file.write("\n[Missing](references/missing.md)\n[Heading](#absent)\n")
+            file.write("```md\n[Example](not-a-real-file.md)\n```\n")
+        errors = self.errors()
+        self.assertEqual(2, len(errors))
+        self.assertTrue(any("missing local link" in error for error in errors))
+        self.assertTrue(any("missing heading" in error for error in errors))
+
+    def test_metadata_prompt_mismatch(self):
+        metadata = self.skill / "agents/openai.yaml"
+        metadata.parent.mkdir()
+        metadata.write_text('interface:\n  default_prompt: "Use $other."\n', encoding="utf-8")
+        self.assertTrue(any("default_prompt" in error for error in self.errors()))
+
+    def test_duplicate_and_blank_frontmatter_field(self):
+        self.entry.write_text("---\nname: example\nname:\ndescription: Inspect.\n---\n",
+                              encoding="utf-8")
+        self.assertTrue(any("exactly one" in error for error in self.errors()))
+        self.entry.write_text("---\nname:   \ndescription: Inspect.\n---\n", encoding="utf-8")
+        self.assertTrue(any("empty name" in error for error in self.errors()))
+
+    def test_link_leaving_repository(self):
+        with self.entry.open("a", encoding="utf-8") as file:
+            file.write("\n[Outside](../../../../outside.md)\n")
+        self.assertTrue(any("escapes repository" in error for error in self.errors()))
+
+
+if __name__ == "__main__":
+    unittest.main()
